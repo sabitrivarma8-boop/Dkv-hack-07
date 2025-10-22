@@ -1,0 +1,142 @@
+10.22 1:01 PM
+<!--
+Filename: index.html
+Site: DKV HACK 07
+Author: Devash (Demo)
+IMPORTANT: यह केवल शैक्षिक/demo उद्देश्यों के लिए है। किसी का भी असली निजी नंबर बिना अनुमति के मत डालो।
+-->
+
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DKV HACK 07 — Devash</title>
+  <meta name="description" content="DKV HACK 07 — Demo number lookup (शिक्षण)। असली नंबर न डालें।" />
+  <style>
+    :root{--bg:#0f1724;--card:#071028;--accent:#06b6d4;--muted:#94a3b8;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial; margin:0;
+      background: linear-gradient(180deg,#071025 0%, #071129 60%);
+      color:#e6eef8;
+      /* Watermark SVG center */
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='72' font-family='Segoe UI' fill='%23ffffff' fill-opacity='0.04' transform='rotate(-25 400 400)'>DKV%20HACK%2007</text></svg>");
+      background-repeat:no-repeat; background-position:center; background-size:1200px;
+    }
+    .wrap{max-width:920px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:14px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:#021124;font-weight:800;font-size:14px}
+    h1{margin:0;font-size:22px}
+    p.lead{color:var(--muted);margin:6px 0 18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.7);margin-bottom:16px;border:1px solid rgba(255,255,255,0.03)}
+    form{display:flex;gap:10px;flex-wrap:wrap}
+    input[type=tel]{flex:1;min-width:180px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    button{padding:12px 16px;border-radius:10px;border:0;background:var(--accent);color:#021124;font-weight:700;cursor:pointer}
+    .small{font-size:13px;color:var(--muted)}
+    .result{margin-top:14px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#071428,#041024);border:1px solid rgba(255,255,255,0.03)}
+    .danger{background:linear-gradient(180deg,#301010,#200808);border-color:#4a1b1b;color:#ffdede}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    pre.small{font-size:12px;color:var(--muted);white-space:pre-wrap}
+    @media(max-width:540px){.wrap{padding:12px}.logo{width:52px;height:52px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">Devash</div>
+      <div>
+        <h1>DKV HACK 07 — नमूना साइट</h1>
+        <p class="lead">यह एक डेमो पेज है — कृपया असली किसी भी व्यक्ति का नंबर यहाँ न डालें।</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h3>नंबर सर्च (डेमो)</h3>
+      <p class="small">यहाँ दिया गया फॉर्म सिर्फ़ दिखाने के लिए है — कोई वास्तविक lookup नहीं किया जाता।</p>
+
+      <form id="lookupForm" onsubmit="return false;">
+        <input id="phone" type="tel" placeholder="+91XXXXXXXXXX (उदाहरण)" aria-label="phone" />
+        <button id="searchBtn">Search</button>
+      </form>
+
+      <div id="result" class="result" aria-live="polite" style="display:none"></div>
+
+      <div id="warning" class="result danger" style="margin-top:12px;display:block">
+        <strong>Important:</strong> असली व्यक्ति के डेटा के साथ छेड़छाड़ या बिना अनुमति डेटा स्टोर करना अवैध/अनैतिक हो सकता है। यह सिर्फ़ डेमो है।
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>कैसे काम करता है (सरल)</h3>
+      <ol class="small">
+        <li>यह पेज client-side (आपके ब्राउज़र) पर चलता है — कोई भी डेटा सर्वर पर नहीं भेजता।</li>
+        <li>अगर आप असली lookup जोड़ना चाहें तो आपको एक real API और server-side code चाहिए होगा।</li>
+        <li>मैं यह demo इसलिए बनाया ताकि design और flow समझ में आए — असली डेटा के लिए कानूनी अनुमति जरूरी है।</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h3>डेमो API उदाहरण (केवल जानकारी के लिए)</h3>
+      <pre class="small">// Example: Numverify (requires signup & API key)
+// GET https://apilayer.net/api/validate?access_key=YOUR_KEY&number=+9198xxxxxxx
+// Response sample: {"valid":true,"number":"+919812345678","country_code":"IN","carrier":"Jio","line_type":"mobile"}
+
+// NOTE: API key को client-side पर public न रखें। इसे server/Netlify/Vercel env में रखें।
+</pre>
+      <p class="small">अगर असली जानकारी देखनी है तो पहले confirm कर लो कि वो नंबर तुम्हारा है या तुम्हारे पास अनुमति है।</p>
+    </section>
+
+    <footer>
+      <div class="small">If you want me to customize this (change colors/logo/text or add real API flow), reply "Customize kar".</div>
+    </footer>
+  </main>
+
+  <script>
+    // ======= Demo-only lookup (fake, safe) =======
+    // बदलने के लिए: fakeLookup() में नाम/नोट अपने अनुसार जोड़ सकते हो
+    function sanitize(input){
+      return (input||'').replace(/[^0-9+]/g,'').trim();
+    }
+
+    function fakeLookup(num){
+      // Purely demo rules: change below to show different fake outputs.
+      if(!num) return {found:false};
+      // Example rules (you can edit):
+      // ends with 0 => spammer; ends with 5 => known name; otherwise no public info.
+      if(num.endsWith('0')) return {found:true, name:'Unknown Spammer', carrier:'Unknown Carrier', note:'Reported by multiple users'};
+      if(num.endsWith('5')) return {found:true, name:'Rahul Sharma', carrier:'Jio', note:'No complaints found'};
+      if(num.endsWith('7')) return {found:true, name:'Anita Verma', carrier:'Airtel', note:'Verified business contact'};
+      return {found:false};
+    }
+
+    const form = document.getElementById('lookupForm');
+    const phoneInput = document.getElementById('phone');
+    const resultDiv = document.getElementById('result');
+    const searchBtn = document.getElementById('searchBtn');
+
+    form.addEventListener('submit', ()=>{
+      const raw = phoneInput.value;
+      const phone = sanitize(raw);
+      if(!phone || phone.length < 8){
+        resultDiv.style.display='block';
+        resultDiv.innerHTML = '<strong>कृपया मान्य नंबर दर्ज करें (जैसे +91XXXXXXXXXX)।</strong>';
+        return;
+      }
+      searchBtn.disabled = true; searchBtn.textContent='Searching...';
+      setTimeout(()=>{
+        const r = fakeLookup(phone);
+        if(r.found){
+          resultDiv.style.display='block';
+          resultDiv.innerHTML = '<strong>नतीजा:</strong> ' + (r.name || '—') +
+                                '<br/><span class="small">Carrier: ' + (r.carrier || '—') + '</span>' +
+                                '<br/><span class="small">Note: ' + (r.note || '') + '</span>';
+        } else {
+          resultDiv.style.display='block';
+          resultDiv.innerHTML = '<strong>कोई सार्वजनिक जानकारी नहीं मिली (डेमो)।</strong>';
+        }
+        searchBtn.disabled = false; searchBtn.textContent='Search';
+      },700);
+    });
+  </script>
+</body>
+</html>
